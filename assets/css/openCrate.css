@@ -1,0 +1,32 @@
+/* ----- HEADER ----- */
+header{
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+}
+header a{
+    text-decoration: none;
+    color: black;
+}
+header a:hover{
+    text-decoration: underline;
+}
+header nav{
+    justify-content: space-between;
+}
+header li {
+    list-style: none;
+    align-items: center;
+}
+header ul {
+    display: flex;
+    justify-content: space-around;
+    gap: 50px;
+}
+/* ----- MAIN ----- */
+main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/* --- Button --- */
