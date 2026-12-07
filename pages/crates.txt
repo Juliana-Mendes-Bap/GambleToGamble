@@ -1,0 +1,58 @@
+Un objet (n'importe quelle drop d'une crate) possède :
+
+Un ID
+
+Un nom
+
+Une description
+
+Un titre de rareté
+
+Une chance de drop (ex: 1/10)
+
+Une image
+
+Une catégorie (utiliser l'ID de la catégorie)
+ 
+Une catégorie possède :
+
+Un ID
+
+Un titre
+
+items
+
+1 (1/137500) Token - For the homies who didn’t get it in Fortnite. [Legend]
+ 
+2 (1/20000) Far right femboy furry-catboy - Special furry variation [Mythical]
+ 
+3 (1/10000) Our big kirky YouTube golden play button - We carry the plate [Legendary]
+ 
+4 (1/10000) Golden furry - Our furry friends, but golden [Legendary]
+ 
+5 (1/6000) Furry - Try ur luck with our furry friends [Legendary]
+ 
+6 (1/6000) Triple T - The one and only [Legendary]
+ 
+7 (1/4811) GTA 6 - We got gambling to gamble after GTA 6 (Just a pdf btw) [Epic]
+ 
+8 (1/3000) Big Yahu plushie - U finna win the big g my dude. (The admin of the admins) [Epic]
+ 
+9 (1/2500) J’étais assis - GTA 6 made in France [Epic]
+
+10 (1/2000) Ultra gogeta dbl - I am neither Goku nor Vegeta, I am Gogeta. [Rare]
+ 
+11 (1/1500) Nothing - Bro u lost [Rare]
+ 
+12 (1/500) ETML Coffee coin - Get urself a coffee my dude. [Uncommun]
+
+catégorie
+
+1 Common
+2 Uncommun
+3 Rare
+4 Epic
+5 Legendary
+5 Mythical
+6 Legend
+

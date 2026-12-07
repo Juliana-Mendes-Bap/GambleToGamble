@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Caisse avec JSON Externe</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #121212;
+      color: white;
+      text-align: center;
+      padding-top: 50px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      cursor: pointer;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+    }
+    button:disabled {
+      background: #555;
+      cursor: not-allowed;
+    }
+    #resultat {
+      margin-top: 30px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    #image-resultat {
+      display: none;
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      margin: 20px auto;
+      border-radius: 10px;
+      background: #1e1e1e;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Caisse Mystère</h1>
+  <button id="btn-ouvrir" onclick="ouvrirCaisse()" disabled>Chargement...</button>
+
+  <div>
+    <img id="image-resultat" src="" alt="Objet gagné">
+  </div>
+  
+  <div id="resultat">Lecture du fichier JSON...</div>
+
+  <script>
+    let objets = [];
+
+    fetch("../objets.json")
+      .then(reponse => reponse.json())
+      .then(donnees => {
+        objets = donnees;
+        document.getElementById("btn-ouvrir").disabled = false;
+        document.getElementById("btn-ouvrir").textContent = "Ouvrir la caisse";
+        document.getElementById("resultat").textContent = "Prêt ! Clique pour tirer un objet.";
+      })
+      .catch(erreur => {
+        document.getElementById("resultat").textContent = "Erreur : impossible de lire objets.json (utilise un serveur local).";
+        console.error(erreur);
+      });
+
+    function ouvrirCaisse() {
+      const totalPoids = objets.reduce((somme, obj) => somme + obj.poids, 0);
+      let hasard = Math.random() * totalPoids;
+
+      for (const obj of objets) {
+        if (hasard < obj.poids) {
+          afficherResultat(obj);
+          return;
+        }
+        hasard -= obj.poids;
+      }
+    }
+
+    function afficherResultat(objet) {
+      const zoneTexte = document.getElementById("resultat");
+      const zoneImage = document.getElementById("image-resultat");
+
+      zoneTexte.textContent = `Tu as gagné : ${objet.nom} (${objet.rarete})`;
+      zoneTexte.style.color = objet.couleur;
+
+      zoneImage.src = objet.img;
+      zoneImage.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>

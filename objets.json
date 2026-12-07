@@ -1,0 +1,30 @@
+[
+  {
+    "nom": "Vieille Chaussette",
+    "rarete": "Commun",
+    "couleur": "#9e9e9e",
+    "poids": 60,
+    "img": "https://placehold.co/150x150/1e1e1e/9e9e9e?text=Chaussette"
+  },
+  {
+    "nom": "Épée en Fer",
+    "rarete": "Rare",
+    "couleur": "#2196f3",
+    "poids": 25,
+    "img": "https://placehold.co/150x150/1e1e1e/2196f3?text=Epee"
+  },
+  {
+    "nom": "Armure en Diamant",
+    "rarete": "Épique",
+    "couleur": "#9c27b0",
+    "poids": 10,
+    "img": "https://placehold.co/150x150/1e1e1e/9c27b0?text=Armure"
+  },
+  {
+    "nom": "Dragon d'Or",
+    "rarete": "Légendaire",
+    "couleur": "#ff9800",
+    "poids": 5,
+    "img": "https://placehold.co/150x150/1e1e1e/ff9800?text=Dragon"
+  }
+]
