@@ -10,24 +10,92 @@
       color: white;
       text-align: center;
       padding-top: 50px;
+      user-select: none;
     }
     button {
       padding: 15px 30px;
       font-size: 18px;
+      font-weight: bold;
       cursor: pointer;
-      background: #007bff;
+      background: #ff006af3;
       color: white;
       border: none;
       border-radius: 8px;
+      transition: transform 0.1s, background 0.2s;
+    }
+    button:hover:not(:disabled) {
+      transform: scale(1.05);
+      background: #ff1e7a;
     }
     button:disabled {
       background: #555;
       cursor: not-allowed;
     }
+
+    #roulette-wrapper {
+      position: relative;
+      width: 600px;
+      max-width: 90%;
+      height: 150px;
+      margin: 35px auto;
+      background: #1c1c1c;
+      border: 3px solid #333;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      display: none; 
+    }
+
+    #marqueur {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: #ff006af3;
+      transform: translateX(-50%);
+      z-index: 10;
+      box-shadow: 0 0 12px #ff006af3;
+    }
+    #bande-objets {
+      display: flex;
+      height: 100%;
+      align-items: center;
+      will-change: transform;
+    }
+    .carte-objet {
+      min-width: 130px;
+      height: 130px;
+      margin: 0 5px;
+      background: #0a0a0a;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 5px solid gray;
+      box-sizing: border-box;
+      padding: 8px;
+    }
+    .carte-objet img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+    }
+    .carte-objet span {
+      font-size: 12px;
+      margin-top: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 115px;
+    }
+
     #resultat {
-      margin-top: 30px;
+      margin-top: 25px;
       font-size: 24px;
       font-weight: bold;
+      min-height: 32px;
     }
     #image-resultat {
       display: none;
@@ -35,9 +103,16 @@
       height: 150px;
       object-fit: contain;
       margin: 20px auto;
-      border-radius: 10px;
-      background: #1e1e1e;
+      border-radius: 12px;
+      background: #000000;
       padding: 10px;
+      border: 3px solid transparent;
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
     }
   </style>
 </head>
@@ -45,6 +120,12 @@
 
   <h1>Caisse Mystère</h1>
   <button id="btn-ouvrir" onclick="ouvrirCaisse()" disabled>Chargement...</button>
+
+  <!-- Conteneur de l'animation -->
+  <div id="roulette-wrapper">
+    <div id="marqueur"></div>
+    <div id="bande-objets"></div>
+  </div>
 
   <div>
     <img id="image-resultat" src="" alt="Objet gagné">
@@ -54,6 +135,7 @@
 
   <script>
     let objets = [];
+    let enCours = false;
 
     fetch("../objets.json")
       .then(reponse => reponse.json())
@@ -68,17 +150,70 @@
         console.error(erreur);
       });
 
-    function ouvrirCaisse() {
+    // Fonction qui pioche un objet selon son poids
+    function tirerUnObjet() {
       const totalPoids = objets.reduce((somme, obj) => somme + obj.poids, 0);
       let hasard = Math.random() * totalPoids;
 
       for (const obj of objets) {
-        if (hasard < obj.poids) {
-          afficherResultat(obj);
-          return;
-        }
+        if (hasard < obj.poids) return obj;
         hasard -= obj.poids;
       }
+      return objets[0];
+    }
+
+    function ouvrirCaisse() {
+      if (enCours || objets.length === 0) return;
+      enCours = true;
+
+      const btn = document.getElementById("btn-ouvrir");
+      const wrapper = document.getElementById("roulette-wrapper");
+      const bande = document.getElementById("bande-objets");
+      const zoneTexte = document.getElementById("resultat");
+      const zoneImage = document.getElementById("image-resultat");
+
+      btn.disabled = true;
+      zoneImage.style.display = "none";
+      zoneTexte.style.color = "white";
+      zoneTexte.textContent = "Ouverture en cours...";
+      wrapper.style.display = "block";
+
+      const objetGagnant = tirerUnObjet();
+
+      const totalCartes = 45;
+      const indexGagnant = 38; 
+      bande.innerHTML = "";
+
+      for (let i = 0; i < totalCartes; i++) {
+        const obj = (i === indexGagnant) ? objetGagnant : tirerUnObjet();
+        const carte = document.createElement("div");
+        carte.className = "carte-objet";
+        carte.style.borderBottomColor = obj.couleur;
+        carte.innerHTML = `
+          <img src="${obj.img}" alt="${obj.nom}">
+          <span style="color: ${obj.couleur}">${obj.nom}</span>
+        `;
+        bande.appendChild(carte);
+      }
+
+      // 3. Position de départ (tout à gauche, sans transition)
+      bande.style.transition = "none";
+      bande.style.transform = "translateX(0px)";
+      bande.offsetHeight;
+
+      const largeurCarte = 140;
+      const centreWrapper = wrapper.offsetWidth / 2;
+      const decalageAleatoire = (Math.random() - 0.5) * 90;
+      const positionFinale = (indexGagnant * largeurCarte) + (largeurCarte / 2) - centreWrapper + decalageAleatoire;
+
+      bande.style.transition = "transform 4.5s cubic-bezier(0.12, 0.85, 0.15, 1)";
+      bande.style.transform = `translateX(-${positionFinale}px)`;
+
+      setTimeout(() => {
+        afficherResultat(objetGagnant);
+        btn.disabled = false;
+        enCours = false;
+      }, 4600);
     }
 
     function afficherResultat(objet) {
@@ -89,6 +224,12 @@
       zoneTexte.style.color = objet.couleur;
 
       zoneImage.src = objet.img;
+      zoneImage.style.borderColor = objet.couleur;
+      zoneImage.style.boxShadow = `0 0 20px ${objet.couleur}66`;
+      
+      // Relance l'animation popIn à chaque tirage
+      zoneImage.style.display = "none";
+      zoneImage.offsetHeight;
       zoneImage.style.display = "block";
     }
   </script>

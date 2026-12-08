@@ -1,30 +1,65 @@
 [
   {
-    "nom": "Vieille Chaussette",
+    "nom": "Furrity",
     "rarete": "Commun",
     "couleur": "#9e9e9e",
     "poids": 60,
-    "img": "https://placehold.co/150x150/1e1e1e/9e9e9e?text=Chaussette"
+    "img": "/assets/img/furrity_common.jpg"
+  }, 
+  {
+    "nom": "Mimi",
+    "rarete": "Commun",
+    "couleur": "#9e9e9e",
+    "poids": 60,
+    "img": "/assets/img/mimi_common.jpeg"
+  },
+    {
+    "nom": "Furrity",
+    "rarete": "Uncommon",
+    "couleur": "#008000",
+    "poids": 25,
+    "img": "/assets/img/furrity_uncommon.jpg"
+  },  
+  {
+    "nom": "Mimi",
+    "rarete": "Uncommon",
+    "couleur": "#008000",
+    "poids": 25,
+    "img": "/assets/img/mimi_uncommon.jpeg"
   },
   {
-    "nom": "Épée en Fer",
+    "nom": "Furrity",
     "rarete": "Rare",
     "couleur": "#2196f3",
     "poids": 25,
-    "img": "https://placehold.co/150x150/1e1e1e/2196f3?text=Epee"
+    "img": "/assets/img/furrity_rare.jpg"
+  },  
+  {
+    "nom": "Mimi",
+    "rarete": "Rare",
+    "couleur": "#2196f3",
+    "poids": 25,
+    "img": "/assets/img/mimi_rare.jpeg"
   },
   {
-    "nom": "Armure en Diamant",
+    "nom": "Furrity",
     "rarete": "Épique",
     "couleur": "#9c27b0",
     "poids": 10,
-    "img": "https://placehold.co/150x150/1e1e1e/9c27b0?text=Armure"
+    "img": "/assets/img/furrity_epic.jpg"
+  }, 
+  {
+    "nom": "Furrity",
+    "rarete": "Épique",
+    "couleur": "#9c27b0",
+    "poids": 10,
+    "img": "/assets/img/mimi_epic.jpeg"
   },
   {
-    "nom": "Dragon d'Or",
+    "nom": "Furrity",
     "rarete": "Légendaire",
     "couleur": "#ff9800",
     "poids": 5,
-    "img": "https://placehold.co/150x150/1e1e1e/ff9800?text=Dragon"
+    "img": "/assets/img/furrity_legendaire.jpg"
   }
 ]
