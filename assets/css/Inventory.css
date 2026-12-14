@@ -33,11 +33,11 @@ a:hover{
 }
 
 div img {
-    height: 150px;
+    height: 200px;
 }
 
 div img:hover {
-    height: 170px;
+    height: 220px;
 }
 
 header{
