@@ -29,4 +29,61 @@ main{
     flex-direction: column;
     align-items: center;
 }
-/* --- Button --- */
+/* --- SECTION ---*/
+
+/* - ARTICLE - */
+section article{
+    display: flex;
+    justify-content: center;
+}
+/* ----- ROULETTE HORIZONTAL ----- */
+.roulette-container {
+  display: none;
+  position: relative;
+  width: 600px;
+  height: 110px;
+  margin: 40px auto;
+  overflow: hidden;
+  border: 3px solid #222;
+  border-radius: 8px;
+  background: #111;
+}
+
+/* Center indicator pin */
+.selector {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  background: #ffcc00;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+/* Sliding strip */
+.track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  will-change: transform;
+}
+
+/* Individual prize cards */
+.card {
+  flex: 0 0 100px; /* Fixed 100px width, never shrinks */
+  height: 90px;
+  margin: 0 5px; /* 10px total horizontal margin -> 110px total slot width */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+  font-weight: bold;
+  color: white;
+  border-radius: 6px;
+}
+.card img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
