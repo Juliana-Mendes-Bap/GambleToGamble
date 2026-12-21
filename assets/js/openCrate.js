@@ -71,11 +71,17 @@ function spin() {
   track.style.transform = `translateX(-${finalOffset}px)`;
 
   // Handle spin completion
-  track.addEventListener("transitionend", () => {
+track.addEventListener("transitionend", () => {
     isSpinning = false;
+
     const winningItem = items[winningIndex % items.length];
-    resultText.textContent = `You won: ${winningItem.image.split("/").pop()}!`;
-  }, { once: true });
+
+    resultText.textContent =
+        `You won: ${winningItem.image.split("/").pop()}!`;
+
+    showReward(winningItem);
+
+}, { once: true });
 }
 
 function openCrate() {
@@ -91,4 +97,18 @@ document.getElementById("buttonId").onclick = function() {
 
     openCrate();
     spin();
+};
+function showReward(item) {
+    const reveal = document.getElementById("rewardReveal");
+
+    document.getElementById("rewardImage").src = item.image;
+
+    document.getElementById("rewardName").textContent =
+        item.image.split("/").pop();
+
+    reveal.style.display = "flex";
+}
+
+document.getElementById("collectButton").onclick = function() {
+    document.getElementById("rewardReveal").style.display = "none";
 };

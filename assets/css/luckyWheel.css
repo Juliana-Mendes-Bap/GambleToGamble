@@ -1,0 +1,56 @@
+.spin-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.circle {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: conic-gradient(from -22.5deg, #b81f1f 0, #b81f1f 12.5%, 
+  #e79494 12.5%, #e79494 25%, 
+  #b81f1f 25%, #b81f1f 37.5%, 
+  #e79494 37.5%, #e79494 50%, 
+  #b81f1f 50%, #b81f1f 62.5%, 
+  #e79494 62.5%, #e79494 75%, 
+  #b81f1f 75%, #b81f1f 87.5%, 
+  #e79494 87.5%, #e79494 100%);
+  font-size: 24px;
+  color: #ffffff;
+}
+
+.circle span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.5em;
+  height: 1.5em;
+  line-height: 1.5em;
+  text-align: center;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(calc(45deg * var(--n))) translate(80px) rotate(90deg);
+}
+
+.circle span:nth-child(odd) {
+  background-color: #b81f1f;
+}
+
+.circle span:nth-child(even) {
+  background-color: #e79494;
+}
+
+.arrow {
+  width: 0;
+  height: 0;
+  border: 15px solid transparent;
+  border-top-color: #000;
+}
+
+.prize {
+  font-size: 16px;
+  font-weight: bold;
+  color: #000;
+}

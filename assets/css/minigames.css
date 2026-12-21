@@ -1,0 +1,59 @@
+/* ----- HEADER ----- */
+header{
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+}
+header a{
+    text-decoration: none;
+    color: black;
+}
+header a:hover{
+    text-decoration: underline;
+}
+header nav{
+    justify-content: space-between;
+}
+header li {
+    list-style: none;
+    align-items: center;
+}
+header ul {
+    display: flex;
+    justify-content: space-around;
+    gap: 50px;
+}
+/* ----- Main ----- */
+main{
+    display: flex;
+    flex-direction: column;
+}
+/* --- h1 --- */
+h1{
+    align-self: center;
+}
+/* ----- Section ----- */
+section{
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+}
+/* --- Article --- */
+article{
+    height: 500px;
+    width: 450px;
+    border: 2px, solid, gray;
+    border-radius: 10px;
+}
+/* --- a --- */
+article a {
+    color: black;
+    text-decoration: none;
+    display: flex;
+    justify-self: center;
+}
+/* --- button --- */
+button{
+    display: flex;
+    justify-self: center;
+}

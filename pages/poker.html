@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texas Hold'em - Premium Club</title>
+    <link rel="stylesheet" href="../assets/css/poker.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Stars/Glow background effect -->
+    <div class="casino-bg"></div>
+
+    <!-- MAIN MENU CONTAINER -->
+    <div id="main-menu" class="menu-container">
+        <div class="brand">
+            <div class="logo-crown">👑</div>
+            <h1>ROYAL felt</h1>
+            <p class="subtitle">Texas Hold'em Poker Club</p>
+        </div>
+
+        <div class="menu-card">
+            <div class="setup-section">
+                <h3>Choose Your Avatar</h3>
+                <div class="avatar-select" id="player-avatar-list">
+                    <!-- Dynamic avatars injected by script -->
+                </div>
+            </div>
+
+            <div class="setup-grid">
+                <div class="setup-group">
+                    <label for="bot-count">Opponents (Bots)</label>
+                    <select id="bot-count">
+                        <option value="1">1 Opponent</option>
+                        <option value="2">2 Opponents</option>
+                        <option value="3">3 Opponents</option>
+                        <option value="4">4 Opponents</option>
+                        <option value="5" selected>5 Opponents</option>
+                    </select>
+                </div>
+
+                <div class="setup-group">
+                    <label for="difficulty">Bot Difficulty</label>
+                    <select id="difficulty">
+                        <option value="easy">Easy (Loose Passive)</option>
+                        <option value="medium" selected>Medium (Tight Passive)</option>
+                        <option value="hard">Hard (Tight Aggressive)</option>
+                    </select>
+                </div>
+
+                <div class="setup-group full-width">
+                    <label for="starting-chips">Starting Chips</label>
+                    <div class="chips-slider-container">
+                        <input type="range" id="starting-chips" min="500" max="10000" step="500" value="2000">
+                        <span id="starting-chips-val">$2,000</span>
+                    </div>
+                </div>
+            </div>
+
+            <button id="start-game-btn" class="btn primary-btn gold-glow">Take a Seat</button>
+        </div>
+    </div>
+
+    <!-- POKER GAME CONTAINER -->
+    <div id="game-container" class="game-container hidden">
+        
+        <!-- Top Toolbar -->
+        <header class="game-header">
+            <button id="menu-btn" class="btn secondary-btn small-btn">Main Menu</button>
+            <div class="pot-display-top">
+                <span class="pot-title">TOTAL POT</span>
+                <span class="pot-value" id="total-pot-val">$0</span>
+            </div>
+            <button id="sound-btn" class="btn secondary-btn small-btn">🔊 Sound On</button>
+        </header>
+
+        <!-- Poker Table Felt Area -->
+        <div class="table-felt">
+            <!-- Table Border & Outer Rim -->
+            <div class="table-border"></div>
+            <div class="table-felt-inner"></div>
+
+            <!-- Central Area (Board, Dealer, Pots) -->
+            <div class="central-board">
+                <!-- Dealer Woman Avatar -->
+                <div class="dealer-woman-container">
+                    <div class="dealer-speech-bubble hidden" id="dealer-speech">Welcome, players!</div>
+                    <div class="dealer-avatar" id="dealer-female">
+                        <!-- Custom CSS/SVG Female Dealer -->
+                        <div class="hair-back"></div>
+                        <div class="dealer-body">
+                            <div class="collar"></div>
+                            <div class="bowtie"></div>
+                            <div class="vest"></div>
+                        </div>
+                        <div class="dealer-head">
+                            <div class="hair-front"></div>
+                            <div class="ear-l"></div>
+                            <div class="ear-r"></div>
+                            <div class="face">
+                                <div class="eye-l"><div class="pupil"></div></div>
+                                <div class="eye-r"><div class="pupil"></div></div>
+                                <div class="eyebrow-l"></div>
+                                <div class="eyebrow-r"></div>
+                                <div class="nose"></div>
+                                <div class="mouth smile"></div>
+                            </div>
+                        </div>
+                        <div class="arm-left"></div>
+                        <div class="arm-right"></div>
+                    </div>
+                    <span class="dealer-label">DEALER</span>
+                </div>
+
+                <!-- Community Cards -->
+                <div class="community-cards-container">
+                    <div class="community-card-slot" id="cc-0"></div>
+                    <div class="community-card-slot" id="cc-1"></div>
+                    <div class="community-card-slot" id="cc-2"></div>
+                    <div class="community-card-slot" id="cc-3"></div>
+                    <div class="community-card-slot" id="cc-4"></div>
+                </div>
+
+                <!-- Active Pot Info -->
+                <div class="pot-container">
+                    <div class="chip-stack-visual" id="pot-chips"></div>
+                    <div class="pot-text-box">
+                        <div class="pot-label">POT</div>
+                        <div class="pot-amount" id="pot-amount-val">$0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Player Seats (Dynamic absolute positioning around table) -->
+            <div class="seats-container" id="seats-wrapper">
+                <!-- Seats will be dynamically rendered here:
+                     Seat 0: Player (Bottom Center)
+                     Seats 1-5: Bots (Clockwise) -->
+            </div>
+        </div>
+
+        <!-- System Game Messages / Notification -->
+        <div class="game-announcement hidden" id="announcement-banner">
+            <h2 id="announcement-title">FLOP</h2>
+            <p id="announcement-subtitle">Dealing the community cards</p>
+        </div>
+
+        <!-- Lower Section (Logs + Player Controller) -->
+        <footer class="game-footer">
+            
+            <!-- Log Panel (Left) -->
+            <div class="log-panel">
+                <div class="log-header">Live Game Log</div>
+                <div class="log-messages" id="log-list">
+                    <p class="log-msg system">Welcome to Royal Felt. Hand #1 is starting soon.</p>
+                </div>
+            </div>
+
+            <!-- Player Betting Action Console (Right/Center) -->
+            <div class="action-console">
+                <div class="hand-eval-indicator hidden" id="player-hand-eval-text">
+                    Your Hand: Pair of Aces
+                </div>
+
+                <div class="console-buttons">
+                    <button id="fold-btn" class="console-btn btn-fold">
+                        <span class="shortcut">F</span>
+                        <span class="btn-label">Fold</span>
+                    </button>
+                    <button id="check-call-btn" class="console-btn btn-call">
+                        <span class="shortcut">C</span>
+                        <span class="btn-label" id="call-btn-text">Check / Call</span>
+                    </button>
+                    <button id="raise-btn" class="console-btn btn-raise gold-glow">
+                        <span class="shortcut">R</span>
+                        <span class="btn-label" id="raise-btn-text">Bet / Raise</span>
+                    </button>
+                </div>
+
+                <!-- Raise sizing sub-panel -->
+                <div class="raise-sizing-panel hidden" id="raise-panel">
+                    <div class="quick-presets">
+                        <button class="preset-btn" id="preset-min">Min</button>
+                        <button class="preset-btn" id="preset-2x">2x</button>
+                        <button class="preset-btn" id="preset-3x">3x</button>
+                        <button class="preset-btn" id="preset-pot">Pot</button>
+                        <button class="preset-btn" id="preset-allin">All-In</button>
+                    </div>
+                    <div class="slider-control">
+                        <input type="range" id="raise-slider" min="0" max="0" value="0">
+                        <input type="number" id="raise-number" min="0" max="0" value="0">
+                    </div>
+                </div>
+            </div>
+
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/pokerAudio.js"></script>
+    <script src="../assets/js/pokerEvaluator.js"></script>
+    <script src="../assets/js/pokerGame.js"></script>
+</body>
+</html>
