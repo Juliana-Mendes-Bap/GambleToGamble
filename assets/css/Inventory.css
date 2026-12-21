@@ -52,3 +52,7 @@ header ul {
     justify-content: space-around;
     gap: 50px;
 }
+
+h3 {
+    justify-self: end;
+}
