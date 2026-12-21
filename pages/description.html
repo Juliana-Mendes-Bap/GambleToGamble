@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="..\assets\css\description.css">
-        <script src="../assets/js/description.js"></script>
+        <script type="module" src="../assets/js/description.js"></script>
         <title>Inventaire</title>
     </head>
 
@@ -27,13 +27,13 @@
 
     <body>
         <div>
-            <img src="..\assets\img\TripleT.jpg" alt="Image de l'objet">
+            <img id="objImg" src="..\assets\img\TripleT.jpg" alt="Image de l'objet">
             <section>
-                <p class="cardName">Card Name</p>
-                <p class="rarete">Rareté (% de chance ou 1/XXXX)</p>
-                <p class="nbrInv">nbr dans l'inventaire</p>
-                <p class="nbrPull">nbr de fois acquis</p>
-                <p class="description">Description</p>
+                <p id="cardName">cardName</p>
+                <p id="rarete">Rareté (% de chance ou 1/XXXX)</p>
+                <p id="nbrInv">nbr dans l'inventaire</p>
+                <p id="nbrPull">nbr de fois acquis</p>
+                <p id="description">Description</p>
             </section>
         </div>
     </body>
