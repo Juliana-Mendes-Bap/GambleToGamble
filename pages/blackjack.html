@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blackjack</title>
+<link rel="stylesheet" href="../assets/css/blackjack.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="table">
+  <div class="header">
+    <h1>Blackjack</h1>
+    <div class="header-line"></div>
+  </div>
+
+  <div class="info-bar">
+    <div class="info-item">
+      <label>Solde</label>
+      <div class="val" id="balance-display">1 000 €</div>
+    </div>
+    <div class="info-item" style="text-align:center">
+      <label>Mise actuelle</label>
+      <div class="val" id="bet-display">0 €</div>
+    </div>
+    <div class="info-item" style="text-align:right">
+      <label>Dernier gain</label>
+      <div class="val" id="last-gain">—</div>
+    </div>
+  </div>
+
+  <div class="msg-box" id="msg">Choisissez vos jetons et placez votre mise.</div>
+
+  <!-- Dealer -->
+  <div class="zone">
+    <div class="zone-header">
+      <span class="zone-title">Croupier</span>
+      <span class="score-pill" id="dealer-score">?</span>
+    </div>
+    <div class="cards-row" id="dealer-cards"></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Player -->
+  <div class="zone">
+    <div class="zone-header">
+      <span class="zone-title">Vous</span>
+      <span class="score-pill" id="player-score">0</span>
+    </div>
+    <div class="cards-row" id="player-cards"></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Chips -->
+  <div class="chips-section">
+    <label>Jetons</label>
+    <div class="chips-row">
+      <button class="chip chip-5"   id="c5"   onclick="addBet(5)">5</button>
+      <button class="chip chip-10"  id="c10"  onclick="addBet(10)">10</button>
+      <button class="chip chip-25"  id="c25"  onclick="addBet(25)">25</button>
+      <button class="chip chip-50"  id="c50"  onclick="addBet(50)">50</button>
+      <button class="chip chip-100" id="c100" onclick="addBet(100)">100</button>
+      <button class="btn-clear-bet" id="btn-clear" onclick="clearBet()">✕ Effacer</button>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions">
+    <button class="btn btn-deal"   id="btn-deal"   onclick="deal()">Distribuer</button>
+    <button class="btn btn-hit"    id="btn-hit"    onclick="hit()"     disabled>Tirer</button>
+    <button class="btn btn-stand"  id="btn-stand"  onclick="stand()"   disabled>Rester</button>
+    <button class="btn btn-double" id="btn-double" onclick="doubleDown()" disabled>Doubler</button>
+  </div>
+
+  <!-- History -->
+  <div class="history-row" id="history-row"></div>
+</div>
+
+<script src="../assets/js/blackjack.js"></script>
+</body>
+</html>

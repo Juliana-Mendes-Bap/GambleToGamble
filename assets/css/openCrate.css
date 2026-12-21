@@ -87,3 +87,71 @@ section article{
     height: 80px;
     object-fit: contain;
 }
+#rewardReveal {
+    position: fixed;
+    inset: 0;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 9999;
+}
+
+.reward-animation {
+    text-align: center;
+    color: white;
+
+    animation: rewardAppear 0.8s ease-out;
+}
+
+.reward-animation img {
+    width: 350px;
+    height: 350px;
+    object-fit: contain;
+
+    animation: itemAppear 1.2s ease-out;
+}
+
+#rewardRarity {
+    font-size: 40px;
+    letter-spacing: 5px;
+}
+
+#rewardName {
+    font-size: 25px;
+}
+
+#collectButton {
+    padding: 12px 35px;
+    cursor: pointer;
+}
+
+@keyframes rewardAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes itemAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-180deg);
+    }
+
+    70% {
+        transform: scale(1.2) rotate(10deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
