@@ -1,3 +1,34 @@
+.btn-back {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    padding: 10px 20px;
+    background: transparent;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    border-radius: 30px;
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    z-index: 1000;
+    transition: 0.3s ease;
+}
+
+.btn-back a{
+  text-decoration: none;
+  color: #d4af37;
+}
+
+.btn-back a:hover{
+  text-decoration: none;
+  color: #111;
+}
+
+.btn-back:hover {
+    background: #d4af37;
+    color: #111;
+    transform: translateX(-4px);
+}
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
