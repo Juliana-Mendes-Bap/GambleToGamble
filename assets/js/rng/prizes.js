@@ -42,14 +42,14 @@ export class Prize {
 
     static CreatePrize(){
         let prizeList = [];
-        prizeList.push(new Prize("Nothing", "Nothing", "Nothing", 1, "Nothing"));
+        prizeList.push(new Prize("Nothing", "Nothing", "Nothing", 1, "assets/img/EtmlCoffee.png"));
         for (const prize of fullData) {
             prizeList.push(new Prize(prize.nom, prize.description, prize.rarete, prize.poids, prize.img));
         }
         return prizeList;
     }
 
-    static RandomNumber(){
+    static RandomNumber(getRNG){
         let prizeList = Prize.#prizes;
         let rng = Math.random();
         for (const prize of prizeList) {
@@ -57,11 +57,14 @@ export class Prize {
             probability = prize.id == 1 ? 0 : 1 / prize.#dropChance;
             if(rng < probability){
                 console.log(`Prize : ${prize.name}`);
-                return prize;
+                //return prize;
+                return [prize, rng];
+
             }
             rng -= probability;
         }
-        return prizeList[0];
+        //return prizeList[0];
+        return [prizeList[0], rng];
     }
 
     static  DisplayPrize() {
