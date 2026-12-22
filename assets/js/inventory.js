@@ -11,7 +11,7 @@ const card = {
   nbrInv: 2,
   nbrgot: 5,
   desc: "The one and only",
-  img: "..\assets\img\TripleT.jpg"
+  img: "assets/img/TripleT.jpg"
 };
 
 let coin = 1000
