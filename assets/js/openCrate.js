@@ -1,8 +1,17 @@
+import fullData from '/assets/JsonFiles/prize.json' with { type: 'json' };
+import {Prize} from '/assets/js/rng/prizes.js';
+const prizeList = Prize.CreatePrize();
+let itemImage = [];
+
 const track = document.getElementById("track");
 const spinBtn = document.getElementById("spin-btn");
 const resultText = document.getElementById("result");
 
-const items = [
+for (const prize of prizeList) {
+    itemImage.push(prize.ImgSource);
+}
+/*
+const itemImage = [
   { image: "assets/img/TripleT.jpg"},
   { image: "assets/img/jetaisAssis.jpg"},
   { image: "assets/img/mbappe-special.png"},
@@ -14,7 +23,7 @@ const items = [
   { image: "assets/img/ouagh.jpg"},
   { image: "assets/img/gta6.png"}
 ];
-
+*/
 const CARD_WIDTH = 100;
 const CARD_MARGIN = 10; // 5px left + 5px right
 const SLOT_WIDTH = CARD_WIDTH + CARD_MARGIN; // 110px total per item
@@ -27,7 +36,7 @@ function buildTrack() {
     track.innerHTML = "";
 
     for (let r = 0; r < REPEATS; r++) {
-        items.forEach((item) => {
+        itemImage.forEach((item) => {
             const card = document.createElement("div");
             card.className = "card";
             card.style.backgroundColor = item.color;
@@ -54,8 +63,8 @@ function spin() {
   track.offsetHeight; // Force browser reflow
 
   // Pick a random winning index deep into the track (e.g., between repeat 10 and 12)
-  const minIndex = items.length * 10;
-  const maxIndex = items.length * 12 - 1;
+  const minIndex = itemImage.length * 10;
+  const maxIndex = itemImage.length * 12 - 1;
   const winningIndex = Math.floor(Math.random() * (maxIndex - minIndex + 1)) + minIndex;
 
   // Calculate offset so the center of the winning card aligns with the center of the container
@@ -74,7 +83,7 @@ function spin() {
 track.addEventListener("transitionend", () => {
     isSpinning = false;
 
-    const winningItem = items[winningIndex % items.length];
+    const winningItem = itemImage[winningIndex % itemImage.length];
 
     resultText.textContent =
         `You won: ${winningItem.image.split("/").pop()}!`;

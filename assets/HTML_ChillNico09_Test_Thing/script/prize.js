@@ -1,3 +1,4 @@
+import fullData from '/asset/prizeTankUSA.json' with { type: 'json' };
 export class Prize {
     static #nextId = 1;
     static #prizes = [];
@@ -6,15 +7,17 @@ export class Prize {
     #description;
     #rarety;
     #dropChance;
+    #imgSource;
 
 
 
-    constructor(name, description, rarety, dropChance){
+    constructor(name, description, rarety, dropChance, imgSource){
         this.#id = Prize.#nextId++;
         this.#name = name;
         this.#description = description;
         this.#rarety = rarety;
         this.#dropChance = dropChance;
+        this.#imgSource = imgSource;
         Prize.#prizes.push(this);
     }
 
@@ -33,47 +36,30 @@ export class Prize {
     get DropChance() {
         return this.#dropChance;
     }
-    
+    get ImgSource() {
+        return this.#imgSource;
+    }
+
     static CreatePrize(){
-        const prizeToken = new Prize(`Token`, `For the homies who didn't get it in Fortnite.`, `Legend`, 137500);
-        const prizeFurryRacist = new Prize(`Far right femboy furry-catboy`, `Special furry variation.`, `Mythical`, 20000);
-        const prizeCharlieKirk = new Prize(`Charlie Kirk YouTube golden play button`, `We carry the plate.`, `Legendary`, 10000);
+        new Prize("Nothing", "Nothing", "Nothing", 1, "Nothing");
+        for (const prize of fullData) {
+            new Prize(prize.nom, prize.description, prize.rarete, prize.poids, prize.img);
+        }   
     }
 
     static RandomNumber(){
         let prizeList = Prize.#prizes;
-        /*
-        let rolledNumber = document.getElementById('rolledNumber');
-        rolledNumber.textContent = rng;
-
-        let prizeList = [];
-        const prizeToken = new Prize(`Token`, `For the homies who didn't get it in Fortnite.`, `Legend`, 137500);
-        const prizeFurryRacist = new Prize(`Far right femboy furry-catboy`, `Special furry variation.`, `Mythical`, 20000);
-        prizeList.push(prizeToken, prizeFurryRacist);
-        */
-        let totalWeight = 0;
+        let rng = Math.random();
         for (const prize of prizeList) {
-            totalWeight += prize.#dropChance;
+            let probability;
+            probability = prize.id == 1 ? 0 : 1 / prize.#dropChance;
+            if(rng < probability){
+                console.log(`Prize : ${prize.name}`);
+                return prize;
+            }
+            rng -= probability;
         }
-
-        let rng = Math.round(Math.random()*totalWeight);
-
-        if(rng >= 137500){
-            return prizeList[0];
-        }
-        else if(rng >= 20000){
-            //console.log("sdfsdf" , prizeList[1].#name);
-            return prizeList[1];
-        }
-        else if(rng >= 10000){
-            //console.log("sdfsdf" , prizeList[1].#name);
-            return prizeList[2];
-        }
-        else{
-            //console.log(`You got nothing.`);
-            return false;
-        }
-        
+        return prizeList[0];
     }
 
     static  DisplayPrize() {
@@ -84,11 +70,19 @@ export class Prize {
         let prizeID = document.getElementById('prizeID');
 
         let prizeObject = Prize.RandomNumber();
-        prizeName.textContent = prizeObject.name;
-        prizeDescription.textContent = prizeObject.description;
-        prizeRarety.textContent = prizeObject.rarety;
-        prizeDropChance.textContent = prizeObject.DropChance;
-        prizeID.textContent = prizeObject.id;
+        let objectName = prizeObject.name;
+        let objectDescription = prizeObject.description;
+        let objectRarety = prizeObject.rarety;
+        let objectDropchance = `1/${prizeObject.DropChance}`;
+        let objectID = prizeObject.id;
+
+
+        let informationPrize = [prizeName, prizeDescription, prizeRarety, prizeDropChance, prizeID];
+        let listThing = [objectName, objectDescription, objectRarety, objectDropchance, objectID];
+
+        for (let index = 0; index < informationPrize.length; index++) {
+            const element = informationPrize[index];
+            element.textContent = listThing[index];
+        }
     }
 }
-

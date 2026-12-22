@@ -1,0 +1,72 @@
+[
+  {
+    "nom": "Token",
+    "description": "For the homies who didn't get it in Fortnite.",
+    "rarete": "Legend",
+    "poids": 13750,
+    "img": "assets/img/Token.png"
+  },
+  {
+    "nom": "Kaiden moan",
+    "description": "Don't let him near muslisms.",
+    "rarete": "Mythical",
+    "poids": 2000,
+    "img": "assets/img/ouagh.jpg"
+  },
+  {
+    "nom": "Charlie Kirk YouTube golden play button",
+    "description": "We carry the plate.",
+    "rarete": "Legendary",
+    "poids": 1000,
+    "img": "assets/img/YoutubeGolden.jpg"
+  },
+  {
+    "nom": "Big Yahu Plushie",
+    "description": "This plushie was promised 3000 years ago.",
+    "rarete": "Epic",
+    "poids": 300,
+    "img": "assets/img/BigYahu.png"
+  },
+  {
+    "nom": "ETML Coffee coin",
+    "description": "Get yourself a coffee my dude.",
+    "rarete": "Commun",
+    "poids": 50,
+    "img": "assets/img/EtmlCoffee.png"
+  },
+  {
+    "nom": "Mbappe special",
+    "description": "For exemple, nothing.",
+    "rarete": "Uncommun",
+    "poids": 150,
+    "img": "assets/img/mbappe-special.png"
+  },
+  {
+    "nom": "GTA 6",
+    "description": "We got gambling to gamble after GTA 6.",
+    "rarete": "Epic",
+    "poids": 480,
+    "img": "assets/img/gta6.png"
+  },
+  {
+    "nom": "Ultra Gogeta",
+    "description": "Idk what to say.",
+    "rarete": "Legendary",
+    "poids": 600,
+    "img": "assets/img/UltraGogeta.webp"
+  },
+  {
+    "nom": "J’étais assis",
+    "description": "GTA 6 made in France.",
+    "rarete": "Uncommun",
+    "poids": 250,
+    "img": "assets/img/jetaisAssis.jpg"
+  },
+  {
+    "nom": "Triple T",
+    "description": "He was made by A.I. But we gave him a soul <3.",
+    "rarete": "Legendary",
+    "poids": 600,
+    "img": "assets/img/TripleT.jpg"
+  }
+]

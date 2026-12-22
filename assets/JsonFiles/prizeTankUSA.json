@@ -1,0 +1,72 @@
+[
+  {
+    "nom": "M4 Sherman",
+    "description": "The most produced tank ever.",
+    "rarete": "Commun",
+    "poids": 5.9,
+    "img": "/img/furrity_common.jpg"
+  },
+  {
+    "nom": "M22 Locust",
+    "description": "Meant to be airborne from airplanes. But it wasn't a huge success.",
+    "rarete": "Commun",
+    "poids": 6.3,
+    "img": "/img/furrity_common.jpg"
+  },
+  {
+    "nom": "M3 Stuart",
+    "description": "Not to be confused with the M3 Lee.",
+    "rarete": "Commun",
+    "poids": 7.1,
+    "img": "/img/furrity_common.jpg"
+  },
+  {
+    "nom": "M10 GMC",
+    "description": "Its turret is handcranked. Because it was cheaper that way.",
+    "rarete": "Commun",
+    "poids": 7.6,
+    "img": "/img/furrity_common.jpg"
+  },
+  {
+    "nom": "M26 Pershing",
+    "description": "It was such a success that it was even used in the korean war.",
+    "rarete": "Uncommun",
+    "poids": 9,
+    "img": "/img/furrity_common.jpg"
+  },
+  {
+    "nom": "M4A3E2 Jumbo",
+    "description": "A sherman that actually have some serious armor.",
+    "rarete": "Uncommun",
+    "poids": 10,
+    "img": "/img/furrity_common.jpg"
+  },
+  {
+    "nom": "T26E1-1 Super pershing",
+    "description": "It's cool looking with its additional armor stolen from a panther.",
+    "rarete": "Uncommun",
+    "poids": 11,
+    "img": "/img/furrity_common.jpg"
+  },
+  {
+    "nom": "M6A1",
+    "description": "2 canon is better than 1 !",
+    "rarete": "Rare",
+    "poids": 20,
+    "img": "/img/furrity_common.jpg"
+  },
+  {
+    "nom": "M3 Lee",
+    "description": "A turret and a hull canon ? What a weird choice.",
+    "rarete": "Rare",
+    "poids": 33,
+    "img": "/img/furrity_common.jpg"
+  },
+  {
+    "nom": "T28",
+    "description": "A.K.A T95. So heavy and slow that you can out run it.",
+    "rarete": "Epic",
+    "poids": 50,
+    "img": "/img/furrity_common.jpg"
+  }
+]
